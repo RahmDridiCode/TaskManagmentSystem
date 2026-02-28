@@ -1,0 +1,95 @@
+@model AssignMembersViewModel
+@{
+    ViewData["Title"] = "Assign Members";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-person-plus me-2"></i>Assign Members</h2>
+    <a asp-action="Details" asp-route-id="@Model.ProjectId" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Project
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="form-card">
+            <h5 class="mb-3">
+                <i class="bi bi-folder2 me-1 text-primary"></i>
+                Project: <span class="fw-bold">@Model.ProjectName</span>
+            </h5>
+            <p class="text-muted mb-4">Select the members you want to assign to this project.</p>
+
+            <form asp-action="AssignMembers" method="post">
+                <input type="hidden" asp-for="ProjectId" />
+                <input type="hidden" asp-for="ProjectName" />
+
+                @if (Model.Members.Any())
+                {
+                    <div class="table-card">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="selectAll" />
+                                        </div>
+                                    </th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Members.Count; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="form-check">
+                                                <input type="hidden" name="Members[@i].UserId" value="@Model.Members[i].UserId" />
+                                                <input type="hidden" name="Members[@i].FullName" value="@Model.Members[i].FullName" />
+                                                <input type="hidden" name="Members[@i].Email" value="@Model.Members[i].Email" />
+                                                <input type="checkbox"
+                                                       name="Members[@i].IsSelected"
+                                                       value="true"
+                                                       class="form-check-input member-checkbox"
+                                                       @(Model.Members[i].IsSelected ? "checked" : "") />
+                                            </div>
+                                        </td>
+                                        <td class="fw-semibold">
+                                            <i class="bi bi-person-circle me-1 text-muted"></i>
+                                            @Model.Members[i].FullName
+                                        </td>
+                                        <td class="text-muted">@Model.Members[i].Email</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-lg me-1"></i>Save Assignments
+                        </button>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="bi bi-people" style="font-size: 3rem; color: #cbd5e1;"></i>
+                        <p class="text-muted mt-2">No members available to assign.</p>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('selectAll').addEventListener('change', function () {
+            var checkboxes = document.querySelectorAll('.member-checkbox');
+            for (var i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].checked = this.checked;
+            }
+        });
+    </script>
+}

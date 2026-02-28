@@ -1,0 +1,93 @@
+@model Project
+@{
+    ViewData["Title"] = "Project Details";
+    var canManage = User.IsInRole("Admin") || User.IsInRole("ProjectManager");
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-info-circle me-2"></i>Project Details</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card details-card">
+            <div class="card-header">
+                <i class="bi bi-folder2 me-1"></i>@Model.Name
+            </div>
+            <div class="card-body">
+                <dl class="row mb-3">
+                    <dt class="col-sm-4 text-muted">Name</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.Name</dd>
+
+                    <dt class="col-sm-4 text-muted">Description</dt>
+                    <dd class="col-sm-8">@(Model.Description ?? "—")</dd>
+
+                    <dt class="col-sm-4 text-muted">Project Manager</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Manager != null)
+                        {
+                            <span class="badge badge-role-pm">
+                                <i class="bi bi-person me-1"></i>@Model.Manager.FullName
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-role-none">Unassigned</span>
+                        }
+                    </dd>
+                </dl>
+
+                @if (canManage)
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger ms-2">
+                        <i class="bi bi-trash me-1"></i>Delete
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mt-3 mt-lg-0">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #1cc88a; color: #fff; border-radius: 0.75rem 0.75rem 0 0 !important;">
+                <span><i class="bi bi-people me-1"></i>Assigned Members (@Model.AssignedMembers.Count)</span>
+                @if (canManage)
+                {
+                    <a asp-action="AssignMembers" asp-route-id="@Model.Id" class="btn btn-sm btn-light">
+                        <i class="bi bi-person-plus me-1"></i>Assign Members
+                    </a>
+                }
+            </div>
+            <div class="card-body">
+                @if (Model.AssignedMembers.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var member in Model.AssignedMembers)
+                        {
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-person-circle me-2 text-muted"></i>
+                                <div>
+                                    <span class="fw-semibold">@member.FullName</span>
+                                    <br />
+                                    <small class="text-muted">@member.Email</small>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted text-center mb-0 py-3">
+                        <i class="bi bi-inbox me-1"></i>No members assigned yet.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

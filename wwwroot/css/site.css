@@ -1,0 +1,366 @@
+/* ===== Base ===== */
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background-color: #f4f6f9;
+  margin: 0;
+}
+
+/* ===== Focus States ===== */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #4e73df;
+}
+
+/* ===== Navbar ===== */
+.navbar-brand-logo {
+  height: 32px;
+  margin-right: 8px;
+}
+
+.navbar .nav-link {
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navbar .nav-link:hover {
+  color: #d1d5db !important;
+}
+
+/* ===== Sticky Footer ===== */
+.site-footer {
+  background-color: #1e293b;
+  color: #94a3b8;
+  padding: 1rem 0;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #bfdbfe;
+}
+
+/* ===== Page Headers ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.page-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* ===== Cards ===== */
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===== Tables ===== */
+.table-card {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.table-card .table {
+  margin-bottom: 0;
+}
+
+.table-card .table thead {
+  background-color: #4e73df;
+  color: #fff;
+}
+
+.table-card .table thead th {
+  border: none;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+}
+
+.table-card .table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+/* ===== Form Cards ===== */
+.form-card {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 2rem;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 0.85rem;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+  border-color: #4e73df;
+  box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: #4e73df;
+  border-color: #4e73df;
+}
+
+.btn-primary:hover {
+  background-color: #3a5bc7;
+  border-color: #3a5bc7;
+}
+
+.btn-success {
+  background-color: #1cc88a;
+  border-color: #1cc88a;
+}
+
+.btn-success:hover {
+  background-color: #17a673;
+  border-color: #17a673;
+}
+
+.btn-warning {
+  background-color: #f6c23e;
+  border-color: #f6c23e;
+  color: #1e293b;
+}
+
+.btn-danger {
+  background-color: #e74a3b;
+  border-color: #e74a3b;
+}
+
+/* ===== Badges ===== */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+  border-radius: 0.5rem;
+}
+
+.badge-role-admin {
+  background-color: #e74a3b;
+  color: #fff;
+}
+
+.badge-role-pm {
+  background-color: #4e73df;
+  color: #fff;
+}
+
+.badge-role-none {
+  background-color: #858796;
+  color: #fff;
+}
+
+/* ===== Hero Section (Home) ===== */
+.hero-section {
+  background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+  color: #fff;
+  padding: 4rem 0 3rem;
+  margin: -1rem -15px 2rem;
+  text-align: center;
+  border-radius: 0 0 2rem 2rem;
+}
+
+.hero-section h1 {
+  font-weight: 800;
+  font-size: 2.5rem;
+}
+
+.hero-section p {
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+/* ===== Feature Cards (Home) ===== */
+.feature-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.feature-icon-blue    { background: linear-gradient(135deg, #4e73df, #224abe); }
+.feature-icon-green   { background: linear-gradient(135deg, #1cc88a, #13855c); }
+.feature-icon-orange  { background: linear-gradient(135deg, #f6c23e, #dda20a); }
+.feature-icon-purple  { background: linear-gradient(135deg, #6f42c1, #4a1fa0); }
+
+.feature-card h5 {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.feature-card p {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* ===== Auth Layout ===== */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 450px;
+}
+
+.auth-card h2 {
+  font-weight: 700;
+  text-align: center;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.auth-card .auth-subtitle {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card .form-control {
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem 0.65rem 2.5rem;
+  border: 1px solid #cbd5e1;
+}
+
+.auth-card .form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.auth-card .input-group-text {
+  background: transparent;
+  border-right: none;
+  border-radius: 0.5rem 0 0 0.5rem;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+.auth-card .input-group .form-control {
+  border-left: none;
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding-left: 0.75rem;
+}
+
+.auth-card .btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  padding: 0.7rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  width: 100%;
+}
+
+.auth-card .btn-primary:hover {
+  background: linear-gradient(135deg, #5a6fd6, #6a4296);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-brand svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* ===== Delete Confirm Card ===== */
+.delete-card {
+  max-width: 500px;
+}
+
+.delete-card .card-header {
+  background-color: #e74a3b;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+}
+
+/* ===== Details Card ===== */
+.details-card {
+  max-width: 600px;
+}
+
+.details-card .card-header {
+  background-color: #4e73df;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+}

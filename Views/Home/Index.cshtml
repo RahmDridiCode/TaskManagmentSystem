@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <h1>Welcome to Team Task Manager</h1>
+        <p class="mt-3">Manage your projects, assign tasks, and collaborate with your team — all in one place.</p>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg mt-2 fw-semibold px-4">
+            <i class="bi bi-rocket-takeoff me-1"></i>Get Started
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100">
+                <div class="feature-icon feature-icon-blue">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+                <h5>Organize Projects</h5>
+                <p>Plan and structure your projects efficiently with a clear overview.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100">
+                <div class="feature-icon feature-icon-green">
+                    <i class="bi bi-person-check"></i>
+                </div>
+                <h5>Assign Tasks</h5>
+                <p>Assign tasks to your team members easily and keep everyone on track.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100">
+                <div class="feature-icon feature-icon-orange">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h5>Track Progress</h5>
+                <p>Monitor deadlines and progress in real-time to stay ahead of schedule.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100">
+                <div class="feature-icon feature-icon-purple">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+                <h5>Collaborate</h5>
+                <p>Communicate with your team seamlessly and boost productivity.</p>
+            </div>
+        </div>
+    </div>
+</div>

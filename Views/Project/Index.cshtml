@@ -1,0 +1,63 @@
+@model IEnumerable<Project>
+@{
+    ViewData["Title"] = "Projects";
+    var canManage = User.IsInRole("Admin") || User.IsInRole("ProjectManager");
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-kanban me-2"></i>Projects</h2>
+    @if (canManage)
+    {
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>New Project
+        </a>
+    }
+</div>
+
+<div class="table-card">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Project Manager</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.Name</td>
+                    <td class="text-muted">@item.Description</td>
+                    <td>
+                        @if (item.Manager != null)
+                        {
+                            <span class="badge badge-role-pm">
+                                <i class="bi bi-person me-1"></i>@item.Manager.FullName
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-role-none">Unassigned</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">
+                            <i class="bi bi-eye me-1"></i>Details
+                        </a>
+                        @if (canManage)
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil me-1"></i>Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash me-1"></i>Delete
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
